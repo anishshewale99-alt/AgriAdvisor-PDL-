@@ -1,5 +1,5 @@
-import React from 'react';
-import { User as UserIcon, Sprout, Droplets, Tractor, Mail, MapPin, Edit2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { User as UserIcon, Sprout, Droplets, Tractor, Mail, MapPin, Edit2, Camera } from 'lucide-react';
 import { motion as Motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -8,6 +8,7 @@ import '../styles/ProfileScreen.css';
 const ProfileScreen = ({ darkMode, isDesktop, onEdit }) => {
     const { isEnglish, toggleLanguage } = useLanguage();
     const { user, logout } = useAuth();
+    const [imageError, setImageError] = useState(false);
 
     // Fallback data if farmDetails is missing
     const farm = user?.farmInfo || {};
@@ -95,26 +96,53 @@ const ProfileScreen = ({ darkMode, isDesktop, onEdit }) => {
                         </div>
                     )}
 
-                    <div style={{
-                        width: '80px',
-                        height: '80px',
-                        background: 'rgba(255,255,255,0.1)',
-                        borderRadius: '100px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        margin: '0 auto 16px',
-                        border: '2px solid rgba(255,255,255,0.3)',
-                        overflow: 'hidden'
-                    }}>
-                        {user?.picture ? (
-                            <img src={user.picture} alt={user.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : (
-                            <UserIcon size={40} color="white" />
-                        )}
+                    <div style={{ position: 'relative', width: '84px', height: '84px', margin: '0 auto 16px' }}>
+                        <div style={{
+                            width: '100%',
+                            height: '100%',
+                            background: '#536b72',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 4px 15px rgba(0,0,0,0.15)',
+                            overflow: 'hidden',
+                            color: 'white',
+                            fontSize: '2.8rem',
+                            fontWeight: '500',
+                            textTransform: 'uppercase'
+                        }}>
+                            {user?.picture && !imageError ? (
+                                <img 
+                                    src={user.picture} 
+                                    alt={user.name} 
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                                    onError={() => setImageError(true)}
+                                />
+                            ) : (
+                                user?.name ? user.name.charAt(0) : (isEnglish ? 'F' : 'शे')
+                            )}
+                        </div>
+                        
+                        <div style={{
+                            position: 'absolute',
+                            bottom: '0',
+                            right: '0',
+                            background: '#111827',
+                            width: '28px',
+                            height: '28px',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            border: '2px solid rgba(27, 46, 33, 0.95)',
+                            cursor: 'pointer'
+                        }}>
+                            <Camera size={14} color="white" />
+                        </div>
                     </div>
-                    <h2 className="marathi" style={{ fontSize: '1.75rem', marginBottom: '4px' }}>
-                        {user?.name || (isEnglish ? 'Farmer' : 'शेतकरी')}
+                    <h2 className="marathi" style={{ fontSize: '1.75rem', marginBottom: '4px', fontWeight: '500' }}>
+                        {isEnglish ? 'Hi, ' : 'नमस्कार, '}{user?.name ? user.name + '!' : (isEnglish ? 'Farmer!' : 'शेतकरी!')}
                     </h2>
                     <p style={{
                         fontSize: '0.9rem',

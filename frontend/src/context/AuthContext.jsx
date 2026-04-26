@@ -13,15 +13,42 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [token, setToken] = useState(localStorage.getItem('token'));
-    const [loading, setLoading] = useState(false); // Start with false to prevent hanging
+    const [loading, setLoading] = useState(true); // Start true while checking stored token
 
-    const API_URL = import.meta.env.REACT_APP_API_URL || 'http://localhost:5000';
+    const API_URL = import.meta.env.VITE_API_URL || '';
 
     // Fetch user profile on mount if token exists
     useEffect(() => {
-        // Immediately set loading to false for demo mode
-        setLoading(false);
-        setUser(null);
+        const fetchUser = async () => {
+            const storedToken = localStorage.getItem('token');
+            if (!storedToken) {
+                setLoading(false);
+                return;
+            }
+            try {
+                const response = await fetch(`${API_URL}/api/auth/me`, {
+                    headers: {
+                        'Authorization': `Bearer ${storedToken}`
+                    }
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    setUser(data.user);
+                    setToken(storedToken);
+                } else {
+                    // Token is invalid or expired — clear it
+                    localStorage.removeItem('token');
+                    setToken(null);
+                    setUser(null);
+                }
+            } catch (error) {
+                console.error('Failed to fetch user on mount:', error);
+                // Keep token in case it's a network glitch
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchUser();
     }, []);
 
     const login = async (googleResponse) => {

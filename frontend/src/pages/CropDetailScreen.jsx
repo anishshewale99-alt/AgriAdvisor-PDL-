@@ -341,14 +341,19 @@ const CropDetailScreen = ({ crop, onBack, isDarkMode, isEnglish }) => {
                             borderRadius: '10px',
                             boxShadow: '0 0 10px rgba(46, 125, 50, 0.3)'
                         }} />
-                        <div style={{ width: '100%', display: 'flex', justifyContent: 'space-around', alignItems: 'center', marginTop: '12px', padding: '0 5%' }}>
-                            <div style={{ textAlign: 'center' }}>
-                                <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{crop.calendar.start}</div>
-                                <div style={{ fontSize: '0.65rem', opacity: 0.7 }}>{isEn ? 'Planting' : 'पेरणी'}</div>
+                        <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px', padding: '0 5%' }}>
+                            <div style={{ textAlign: 'center', flex: 1 }}>
+                                <div style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>{isEn ? 'Planting Period' : 'पेरणीचा काळ'}</div>
+                                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--primary)' }}>{crop.calendar.start}</div>
                             </div>
-                            <div style={{ textAlign: 'center' }}>
-                                <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{crop.calendar.end}</div>
-                                <div style={{ fontSize: '0.65rem', opacity: 0.7 }}>{isEn ? 'Harvest' : 'काढणी'}</div>
+                            <div style={{ padding: '0 15px', opacity: 0.3 }}>
+                                <span style={{ fontSize: '1.5rem' }}>➔</span>
+                            </div>
+                            <div style={{ textAlign: 'center', flex: 1 }}>
+                                <div style={{ fontSize: '0.75rem', opacity: 0.8, marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>{isEn ? 'Harvest' : 'काढणी'}</div>
+                                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#d97706' }}>
+                                    {crop.calendar.duration.includes('day') || crop.calendar.duration === '—' ? crop.calendar.duration : `${crop.calendar.duration} Days`}
+                                </div>
                             </div>
                         </div>
                     </div>

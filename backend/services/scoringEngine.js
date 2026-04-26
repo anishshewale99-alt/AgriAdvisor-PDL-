@@ -83,6 +83,8 @@ async function generateRecommendations(farmInfo, weather, riskAnalysis = null) {
                 season: crop.season,
                 duration: crop.duration_days,
                 waterReq: crop.water_requirement,
+                soil: crop.suitable_soils.split(',').map(s => s.trim()),
+                calendar: { start: crop.planting_period, end: crop.harvest_period, duration: crop.duration_days },
                 tags: [crop.season.split(',')[0], crop.water_requirement + ' Water'],
                 image: getCropImage(crop.crop_name_english),
                 riskFactors: riskFactors,
@@ -97,10 +99,9 @@ async function generateRecommendations(farmInfo, weather, riskAnalysis = null) {
             };
         });
 
-        // Sort by score descending and return top 5
+        // Sort by score descending and return all
         const topCrops = scoredCrops
-            .sort((a, b) => b.matchScore - a.matchScore)
-            .slice(0, 5);
+            .sort((a, b) => b.matchScore - a.matchScore);
 
         return {
             recommendations: topCrops,

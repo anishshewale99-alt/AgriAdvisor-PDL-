@@ -28,7 +28,8 @@ function normalizeApiCrop(crop, index) {
         waterReq: crop.waterReq || 'Medium',
         risks: crop.risks || { weather: { value: 30, level: 'Low' }, market: { value: 30, level: 'Low' }, water: { value: 30, level: 'Low' } },
         calendar: crop.calendar || { start: '—', end: '—', duration: crop.duration ? `${crop.duration} days` : '—' },
-        outlook: crop.outlook || []
+        outlook: crop.outlook || [],
+        reasons: crop.riskFactors || []
     };
 }
 
@@ -93,9 +94,11 @@ const CropRecommendationScreen = ({ onSelectCrop, isEnglish, isDarkMode, farmInf
     const usingFallback = apiCrops === null && !loading;
 
     const filteredCrops = sourceData.filter(crop => {
-        const soilMatch = filters.soil === 'All' || crop.soil?.includes(filters.soil);
-        const seasonMatch = filters.season === 'All' || crop.season?.includes(filters.season) || crop.season?.includes('Whole Year');
-        const waterMatch = filters.water === 'All' || crop.waterReq === filters.water;
+        const soilMatch = filters.soil === 'All' || (crop.soil && crop.soil.some(s => s.toLowerCase().includes(filters.soil.toLowerCase())));
+        const seasons = Array.isArray(crop.season) ? crop.season : [crop.season || ''];
+        const seasonStr = seasons.join(' ').toLowerCase();
+        const seasonMatch = filters.season === 'All' || seasonStr.includes(filters.season.toLowerCase()) || seasonStr.includes('whole year') || seasonStr.includes('all');
+        const waterMatch = filters.water === 'All' || (crop.waterReq && crop.waterReq.toLowerCase().includes(filters.water.toLowerCase()));
         return soilMatch && seasonMatch && waterMatch;
     });
 
@@ -422,7 +425,7 @@ const CropRecommendationScreen = ({ onSelectCrop, isEnglish, isDarkMode, farmInf
                                         </div>
 
                                         {/* Row 3: Tags */}
-                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: crop.reasons && crop.reasons.length > 0 ? '12px' : '0' }}>
                                             {crop.tags.slice(0, 2).map((tag, idx) => {
                                                 const isSuccess = tag.includes('Resistant') || tag.includes('Staple') || tag.includes('Quality') || tag.includes('Low');
                                                 return (
@@ -440,6 +443,24 @@ const CropRecommendationScreen = ({ onSelectCrop, isEnglish, isDarkMode, farmInf
                                                 );
                                             })}
                                         </div>
+
+                                        {/* Row 4: Reasons */}
+                                        {crop.reasons && crop.reasons.length > 0 && (
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                                {crop.reasons.slice(0, 2).map((reason, idx) => (
+                                                    <div key={idx} style={{
+                                                        fontSize: '0.7rem',
+                                                        color: isDarkMode ? '#9ca3af' : '#6b7280',
+                                                        display: 'flex',
+                                                        alignItems: 'flex-start',
+                                                        gap: '4px'
+                                                    }}>
+                                                        <span style={{ color: 'var(--primary)', marginTop: '1px' }}>•</span>
+                                                        <span>{reason}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
                                     </Motion.div>
                                 ))
                             ) : (

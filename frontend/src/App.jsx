@@ -263,18 +263,22 @@ function App() {
   }, [isAuthenticated, user?.id]);
 
   React.useEffect(() => {
+    console.log('App Auth Effect running:', { authLoading, isAuthenticated, user });
     if (!authLoading) {
       if (isAuthenticated) {
         if (user?.farmInfo) {
           setFarmDetails(user.farmInfo);
         }
         if (user?.isOnboarded) {
+          console.log('User is onboarded, setting onboarding to finished');
           setOnboarding('finished');
           setScreen('home');
         } else {
+          console.log('User not onboarded, setting onboarding to farm_info');
           setOnboarding('farm_info');
         }
       } else {
+        console.log('Not authenticated, setting onboarding to landing');
         setOnboarding('landing');
       }
     }
@@ -295,27 +299,34 @@ function App() {
         background: isDarkMode ? '#0f172a' : '#f8fafc',
       }}
     >
-        <AnimatePresence mode="wait">
-          {onboarding === 'landing' && (
-            <LandingScreen key="landing" onNext={() => setOnboarding('farm_info')} isDesktop={isDesktop} />
-          )}
-          {onboarding === 'farm_info' && (
-            <FarmInfoScreen
-              key="farm_info"
-              farmInfo={farmDetails}
-              setFarmInfo={setFarmDetails}
-              isDesktop={isDesktop}
-              onNext={(data) => {
-                if (data) setFarmDetails(data);
-                setOnboarding('finished');
-                setScreen('home');
-              }}
-              onBack={() => setOnboarding('landing')}
-            />
-          )}
-          {onboarding === 'finished' && (
-            <div
-              key="app-finished"
+    <AnimatePresence mode="wait">
+          {authLoading ? (
+            <Motion.div key="auth-loading" exit={{ opacity: 0 }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
+              <Loader2 size={40} className="animate-spin" style={{ color: 'var(--primary, #2E7D32)' }} />
+            </Motion.div>
+          ) : onboarding === 'landing' ? (
+            <Motion.div key="landing-wrapper" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              <LandingScreen onNext={() => setOnboarding('farm_info')} isDesktop={isDesktop} />
+            </Motion.div>
+          ) : onboarding === 'farm_info' ? (
+            <Motion.div key="farm-info-wrapper" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              <FarmInfoScreen
+                farmInfo={farmDetails}
+                setFarmInfo={setFarmDetails}
+                isDesktop={isDesktop}
+                onNext={(data) => {
+                  if (data) setFarmDetails(data);
+                  setOnboarding('finished');
+                  setScreen('home');
+                }}
+                onBack={() => setOnboarding('landing')}
+              />
+            </Motion.div>
+          ) : (
+            <Motion.div
+              key="app-finished-wrapper"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               className={`${isDesktop ? 'desktop-layout' : ''}`}
               style={{
                 display: 'flex',
@@ -362,19 +373,6 @@ function App() {
                   isDarkMode={isDarkMode}
                   previousCropScreen={previousCropScreen}
                 />
-                {screen !== 'scanner' && (
-                  <MainHeader
-                    screen={screen}
-                    setScreen={setScreen}
-                    setTab={setActiveTab}
-                    isEnglish={isEnglish}
-                    setIsEnglish={setIsEnglish}
-                    setIsMenuOpen={setIsMenuOpen}
-                    isDesktop={isDesktop}
-                    isDarkMode={isDarkMode}
-                    previousCropScreen={previousCropScreen}
-                  />
-                )}
 
                 {!isDesktop && (
                   <SideMenu
@@ -409,6 +407,21 @@ function App() {
                       onSelectCrop={(crop) => {
                         setSelectedCrop(crop);
                         setPreviousCropScreen('recommendations');
+                        setScreen('crop-detail');
+                      }}
+                    />
+                  )}
+                  {screen === 'all-crops' && (
+                    <CropRecommendationScreen
+                      isEnglish={isEnglish}
+                      isDarkMode={isDarkMode}
+                      isDesktop={isDesktop}
+                      farmInfo={farmDetails}
+                      showAll={true}
+                      setScreen={setScreen}
+                      onSelectCrop={(crop) => {
+                        setSelectedCrop(crop);
+                        setPreviousCropScreen('all-crops');
                         setScreen('crop-detail');
                       }}
                     />
@@ -457,7 +470,7 @@ function App() {
 
                 {!isDesktop && <BottomNav activeTab={activeTab} setTab={setActiveTab} setScreen={setScreen} isEnglish={isEnglish} />}
               </div>
-            </div>
+            </Motion.div>
           )}
         </AnimatePresence>
 

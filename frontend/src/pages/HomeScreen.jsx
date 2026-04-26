@@ -301,7 +301,7 @@ const HomeScreen = ({ setScreen, setTab, isDarkMode, isEnglish, setSelectedCrop,
                         <MarketTicker isEnglish={isEn} isDarkMode={isDarkMode} />
                     </div>
 
-                    <div className="weather-card" style={{ color: isDarkMode ? '#f3f4f6' : '#1f2937', margin: '0 0 20px', padding: '20px', boxShadow: 'none', border: isDarkMode ? '1px solid #374151' : '1px solid #f0f0f0', background: isDarkMode ? '#1f2937' : 'transparent', borderRadius: '16px' }}>
+                    <div className="weather-card">
                         {weather ? (
                             <>
                                 <div className="weather-header">
@@ -386,19 +386,7 @@ const HomeScreen = ({ setScreen, setTab, isDarkMode, isEnglish, setSelectedCrop,
                     </div>
 
                     {/* Weather Risk Analysis Button */}
-                    <div className="weather-risk-card" style={{ 
-                        color: isDarkMode ? '#f3f4f6' : '#1f2937', 
-                        margin: '0 0 24px', 
-                        padding: '24px', 
-                        boxShadow: isDarkMode ? '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.1)' : '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)', 
-                        border: isDarkMode ? '1px solid #374151' : '1px solid #e5e7eb', 
-                        background: isDarkMode ? '#1f2937' : '#ffffff', 
-                        borderRadius: '12px',
-                        cursor: 'pointer',
-                        transition: 'all 0.3s ease',
-                        position: 'relative',
-                        overflow: 'hidden'
-                    }} onClick={() => setScreen('weather-risk-demo')}>
+                    <div className="premium-card" onClick={() => setScreen('weather-risk-demo')}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div style={{ flex: 1 }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
@@ -476,19 +464,40 @@ const HomeScreen = ({ setScreen, setTab, isDarkMode, isEnglish, setSelectedCrop,
                         }} />
                     </div>
 
-                    <div className="quick-actions">
-                        <div className="action-card" onClick={() => setScreen('recommendations')}>
-                            <Sprout size={24} color="#2E7D32" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                        <div 
+                            className="flex items-center gap-4 p-5 rounded-2xl cursor-pointer hover:-translate-y-1 transition-all duration-300" 
+                            style={{
+                                background: isDarkMode ? '#1f2937' : '#ffffff',
+                                boxShadow: isDarkMode ? '0 8px 25px rgba(0,0,0,0.2)' : '0 8px 25px rgba(0,0,0,0.06)',
+                                border: isDarkMode ? '1px solid #374151' : '1px solid #e5e7eb'
+                            }}
+                            onClick={() => setScreen('recommendations')}
+                        >
+                            <div className="p-3 bg-green-50 dark:bg-green-900/30 rounded-xl">
+                                <Sprout size={24} className="text-green-600 dark:text-green-400" />
+                            </div>
                             <div>
-                                <div className="action-title">{isEn ? 'Crop Recommendations' : 'Crop Recommendations'}</div>
-                                <div className="action-desc">{isEn ? 'Personalized suggestions' : 'Personalized suggestions'}</div>
+                                <div className="font-semibold text-base" style={{ color: isDarkMode ? '#f3f4f6' : '#111827' }}>{isEn ? 'Crop Recommendations' : 'Crop Recommendations'}</div>
+                                <div className="text-sm mt-0.5" style={{ color: isDarkMode ? '#9ca3af' : '#4b5563' }}>{isEn ? 'Personalized suggestions' : 'Personalized suggestions'}</div>
                             </div>
                         </div>
-                        <div className="action-card" onClick={() => setScreen('community')}>
-                            <Users size={24} color="#3b82f6" />
+                        
+                        <div 
+                            className="flex items-center gap-4 p-5 rounded-2xl cursor-pointer hover:-translate-y-1 transition-all duration-300" 
+                            style={{
+                                background: isDarkMode ? '#1f2937' : '#ffffff',
+                                boxShadow: isDarkMode ? '0 8px 25px rgba(0,0,0,0.2)' : '0 8px 25px rgba(0,0,0,0.06)',
+                                border: isDarkMode ? '1px solid #374151' : '1px solid #e5e7eb'
+                            }}
+                            onClick={() => setScreen('community')}
+                        >
+                            <div className="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl">
+                                <Users size={24} className="text-blue-600 dark:text-blue-400" />
+                            </div>
                             <div>
-                                <div className="action-title">{isEn ? 'Community' : 'Community'}</div>
-                                <div className="action-desc">{isEn ? 'Farmer discussions' : 'Farmer discussions'}</div>
+                                <div className="font-semibold text-base" style={{ color: isDarkMode ? '#f3f4f6' : '#111827' }}>{isEn ? 'Community' : 'Community'}</div>
+                                <div className="text-sm mt-0.5" style={{ color: isDarkMode ? '#9ca3af' : '#4b5563' }}>{isEn ? 'Farmer discussions' : 'Farmer discussions'}</div>
                             </div>
                         </div>
                     </div>

@@ -53,6 +53,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // Hash password before saving
+// NOTE: Mongoose 5+ async pre hooks do NOT receive next — they use the returned promise.
 userSchema.pre('save', async function () {
     if (!this.isModified('password') || !this.password) return;
 

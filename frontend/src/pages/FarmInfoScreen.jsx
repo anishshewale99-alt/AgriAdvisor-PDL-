@@ -331,12 +331,12 @@ const FarmInfoScreen = ({ onNext, onBack, farmInfo, setFarmInfo, isDesktop }) =>
                                 style={{
                                     alignItems: 'center',
                                     textAlign: 'center',
-                                    background: irrigation ? '#15803d' : '#f3f4f6',
-                                    color: irrigation ? 'white' : '#1f2937',
-                                    border: irrigation ? '2px solid #15803d' : '2px solid transparent'
+                                    background: irrigation === true ? '#15803d' : '#f3f4f6',
+                                    color: irrigation === true ? 'white' : '#1f2937',
+                                    border: irrigation === true ? '2px solid #15803d' : '2px solid transparent'
                                 }}
                             >
-                                <Droplets size={32} color={irrigation ? 'white' : '#1f2937'} />
+                                <Droplets size={32} color={irrigation === true ? 'white' : '#1f2937'} />
                                 <div className="marathi" style={{ fontWeight: 700 }}>{isEnglish ? 'Yes' : 'होय'}</div>
                             </div>
                             <div
@@ -345,12 +345,12 @@ const FarmInfoScreen = ({ onNext, onBack, farmInfo, setFarmInfo, isDesktop }) =>
                                 style={{
                                     alignItems: 'center',
                                     textAlign: 'center',
-                                    background: !irrigation ? '#15803d' : '#f3f4f6',
-                                    color: !irrigation ? 'white' : '#1f2937',
-                                    border: !irrigation ? '2px solid #15803d' : '2px solid transparent'
+                                    background: irrigation === false ? '#15803d' : '#f3f4f6',
+                                    color: irrigation === false ? 'white' : '#1f2937',
+                                    border: irrigation === false ? '2px solid #15803d' : '2px solid transparent'
                                 }}
                             >
-                                <CloudOff size={32} color={!irrigation ? 'white' : '#1f2937'} />
+                                <CloudOff size={32} color={irrigation === false ? 'white' : '#1f2937'} />
                                 <div className="marathi" style={{ fontWeight: 700 }}>{isEnglish ? 'No' : 'नाही'}</div>
                             </div>
                         </div>
